@@ -1,0 +1,9 @@
+{
+  "id": "1a47f426-8cc3-4b2f-a01d-bba0ae5afc7f",
+  "name": "AirQ SCD40 CO2 Sensor",
+  "description": "Show CO₂, temperature and humidity from the AirQ onboard SCD40 sensor.",
+  "boards": [
+    "m5stack/airq"
+  ],
+  "upstream": "https://docs.m5stack.com/en/arduino/m5air_quality/scd40"
+}

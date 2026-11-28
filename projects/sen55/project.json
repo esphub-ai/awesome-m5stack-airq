@@ -1,0 +1,9 @@
+{
+  "id": "e8066d33-5528-46af-90a9-cd2763e2f9bc",
+  "name": "AirQ SEN55 Air Quality",
+  "description": "Display particulate matter, humidity, temperature, VOC and NOx from the AirQ SEN55.",
+  "boards": [
+    "m5stack/airq"
+  ],
+  "upstream": "https://docs.m5stack.com/en/arduino/m5air_quality/sen55"
+}
