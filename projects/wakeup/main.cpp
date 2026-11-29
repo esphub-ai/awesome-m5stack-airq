@@ -31,6 +31,7 @@ void show(const char* first, const char* second = nullptr)
 extern "C" void app_main()
 {
     ESP_ERROR_CHECK(eh_agent_start());
+    ESP_ERROR_CHECK(eh_manage_wifi());
     M5.begin(M5.config());
     const auto wake = esp_sleep_get_wakeup_cause();
     if (wake == ESP_SLEEP_WAKEUP_TIMER) {

@@ -9,6 +9,7 @@
 extern "C" void app_main()
 {
     ESP_ERROR_CHECK(eh_agent_start());
+    ESP_ERROR_CHECK(eh_manage_wifi());
     M5.begin(M5.config());
 
     auto& display = M5.Display;
