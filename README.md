@@ -4,18 +4,12 @@ EspHub firmware projects for the [M5Stack Air Quality](https://shop.m5stack.com/
 
 Every project links `eh_agent` via CMake `FetchContent` at the tag pinned in `sdk.version` and publishes OTA-ready `app.bin` releases to [EspHub](https://esphub.ai) through the `/v1/projects` API.
 
-## Projects
+## Projects (0)
+
+No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
 
 | Project | Description | EspHub Project ID |
 |---|---|---|
-| [`hello-display`](projects/hello-display) | Show Hello World on the e-paper display and serial console | `c7ec1be1-859f-4080-a7ad-f62b9f79a4c5` |
-| [`display`](projects/display) | Continuously draw random circles and rectangles on the e-paper screen | `b036a632-ef43-4d4e-ab7c-5eb59a8ff64e` |
-| [`button`](projects/button) | Report clicks on AirQ buttons A and B to the e-paper display and serial console | `27c977cb-512b-4fd8-902e-9b961d951833` |
-| [`buzzer`](projects/buzzer) | Display the song title and play Twinkle Twinkle Little Star on the GPIO9 buzzer | `403f5b70-468a-4206-bba8-15f940595fae` |
-| [`battery`](projects/battery) | Measure the AirQ battery on GPIO14 and refresh its voltage on the e-paper display | `4117d3ce-3492-490c-884a-4acf0a8e0ffc` |
-| [`scd40`](projects/scd40) | Show CO₂, temperature and humidity from the AirQ onboard SCD40 sensor | `1a47f426-8cc3-4b2f-a01d-bba0ae5afc7f` |
-| [`sen55`](projects/sen55) | Display particulate matter, humidity, temperature, VOC and NOx from the AirQ SEN55 | `e8066d33-5528-46af-90a9-cd2763e2f9bc` |
-| [`wakeup`](projects/wakeup) | Enter deep sleep with button A and display the timer wakeup after five seconds | `093261a2-658d-4b97-9496-87e0cbd7714f` |
 
 ## Layout
 
@@ -41,7 +35,7 @@ awesome-m5stack-airq/
 With ESP-IDF v5.5.4 sourced (or inside `espressif/idf:v5.5.4`):
 
 ```bash
-python3 scripts/build.py --board m5stack/airq --project hello-display --version 0.1.0 --out dist
+python3 scripts/build.py --board m5stack/airq --project <slug> --version 0.1.0 --out dist
 python3 scripts/build.py --board m5stack/airq --all --version 0.1.0 --out dist
 ```
 
