@@ -50,22 +50,47 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  assert.equal(projects.length, 8);
-  const slugs = projects.map((p) => p.slug);
-  assert.deepEqual(slugs, [
-    "battery",
-    "button",
-    "buzzer",
-    "display",
-    "hello-display",
-    "scd40",
-    "sen55",
-    "wakeup",
-  ]);
-  for (const p of projects) {
-    assert.deepEqual(p.boards, ["m5stack/airq"]);
-    assert.equal(p.repo_path, `projects/${p.slug}`);
+  // No native ESP-IDF projects yet; Arduino ports are intentionally not carried.
+  assert.deepEqual(
+    projects.map((p) => p.slug),
+    [],
+  );
+});
+
+test("validateRepo accepts an empty or missing projects/ directory", async () => {
+  const work = await mkdtemp(join(tmpdir(), "esphub-empty-"));
+  try {
+    await writeFile(join(work, "sdk.version"), "v9.1.0\n");
+    const missing = await validateRepo({ root: work });
+    assert.deepEqual(missing.projects, []);
+    await mkdir(join(work, "projects"));
+    await writeFile(join(work, "projects", ".gitkeep"), "");
+    const empty = await validateRepo({ root: work });
+    assert.equal(empty.sdk.tag, "v9.1.0");
+    assert.deepEqual(empty.projects, []);
+  } finally {
+    await rm(work, { recursive: true, force: true });
   }
+});
+
+test("planBuilds yields an empty matrix when there are no projects", () => {
+  const sha = "a".repeat(40);
+  for (const args of [
+    { changedFiles: null, eventName: "push", refName: "main" },
+    { changedFiles: [".github/workflows/projects.yml"], eventName: "pull_request" },
+    { changedFiles: ["projects/battery/main.cpp"], eventName: "pull_request" },
+    { eventName: "workflow_dispatch" },
+    { changedFiles: ["README.md"], eventName: "push", refType: "tag", refName: "v1.2.3" },
+  ]) {
+    const plan = planBuilds({ allProjects: [], sha, ...args });
+    assert.deepEqual(plan.buildProjects, []);
+    assert.deepEqual(plan.metadataProjects, []);
+    assert.deepEqual(plan.shards, []);
+  }
+  assert.throws(
+    () => planBuilds({ allProjects: [], eventName: "workflow_dispatch", manualProject: "battery", sha }),
+    /Unknown project slug/,
+  );
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
