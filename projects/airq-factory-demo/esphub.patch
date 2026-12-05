@@ -1,0 +1,170 @@
+diff --git a/AirQUserDemo.ino b/AirQUserDemo.ino
+index afc29d7..5c9d0c1 100644
+--- a/AirQUserDemo.ino
++++ b/AirQUserDemo.ino
+@@ -321,7 +321,7 @@ void setup() {
+         if (error) {
+             errorToString(error, errorMessage, 256);
+             log_w("Error trying to execute getDataReadyFlag(): %s", errorMessage);
+-            return ;
++            break;
+         }
+     } while (!isDataReady);
+ 
+@@ -663,11 +663,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+         ) {
+             WiFi.softAPdisconnect();
+             // appWebServerClose();
+-            if (WiFi.isConnected() != true) {
+-                WiFi.disconnect();
+-                delay(200);
+-                WiFi.begin(db.wifi.ssid.c_str(), db.wifi.password.c_str());
+-            }
+         }
+         runMode = E_RUN_MODE_MAIN;
+         settingState = E_AP_SETTING_STATE_INIT;
+@@ -677,7 +672,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+ 
+     switch (settingState) {
+         case E_AP_SETTING_STATE_INIT:
+-                wifiStartAP();
++                // EspHub keeps the station connected; the setup page is on its address, not a SoftAP.
+                 // appWebServer();
+                 settingState = E_AP_SETTING_STATE_AP;
+                 db.isConfigState = false;
+@@ -685,7 +680,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+         break;
+ 
+         case E_AP_SETTING_STATE_AP: {
+-            if (WiFi.softAPgetStationNum() > 0) {
++            if (WiFi.isConnected() == true) {
+                 settingState = E_AP_SETTING_STATE_WEB;
+                 refresh = true;
+             }
+@@ -693,11 +688,11 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+         break;
+ 
+         case E_AP_SETTING_STATE_WEB: {
+-            if (db.isConfigState == false && WiFi.softAPgetStationNum() == 0) {
++            if (db.isConfigState == false && WiFi.isConnected() == false) {
+                 settingState = E_AP_SETTING_STATE_AP;
+                 refresh = true;
+             }
+-            if (WiFi.isConnected() == true) {
++            if (WiFi.isConnected() == true && db.isConfigState == true) {
+                 settingState = E_AP_SETTING_STATE_DONE;
+                 lastMillisecond = esp_timer_get_time() / 1000;
+                 refresh = true;
+@@ -740,7 +735,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+                 settingState = E_AP_SETTING_STATE_INIT;
+                 refresh = true;
+                 WiFi.softAPdisconnect();
+-                WiFi.begin(db.wifi.ssid.c_str(), db.wifi.password.c_str());
+                 // appWebServerClose();
+                 db.isConfigState = false;
+                 return ;
+@@ -759,27 +753,27 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+             break;
+ 
+             case E_AP_SETTING_STATE_AP:
+-                apQrcode = "WIFI:T:nopass;S:" + apSSID + ";P:;H:false;;";
+-                SUCCESS_TONE();
+-                lcd.clear(TFT_BLACK);
+-                lcd.waitDisplay();
+-                lcd.clear(TFT_WHITE);
+-                lcd.waitDisplay();
+-                lcd.drawJpgFile(FILESYSTEM, "/ap.jpg", 0, 0);
+-                lcd.qrcode(apQrcode, 35, 35, 130);
+-                lcd.drawString(apSSID, 66, 175, &fonts::FreeSansBold9pt7b);
+-                lcd.waitDisplay();
+-            break;
+-
+-            case E_AP_SETTING_STATE_WEB:
++            case E_AP_SETTING_STATE_WEB: {
++                // AP: offline, no address yet. WEB: the setup page at the station address.
++                String ip = WiFi.isConnected() ? WiFi.localIP().toString() : String("no Wi-Fi");
+                 SUCCESS_TONE();
+                 lcd.clear(TFT_BLACK);
+                 lcd.waitDisplay();
+                 lcd.clear(TFT_WHITE);
+                 lcd.waitDisplay();
+                 lcd.drawJpgFile(FILESYSTEM, "/web.jpg", 0, 0);
+-                lcd.qrcode("http://192.168.4.1", 35, 35, 130);
++                if (settingState == E_AP_SETTING_STATE_WEB) {
++                    lcd.qrcode("http://" + ip, 35, 35, 130);
++                }
++                // web.jpg prints "Open: 192.168.4.1"; replace the address.
++                const lgfx::IFont* font = lcd.textWidth(ip, &fonts::FreeSansBold9pt7b) <= 117
++                                          ? (const lgfx::IFont*)&fonts::FreeSansBold9pt7b
++                                          : (const lgfx::IFont*)&fonts::DejaVu12;
++                lcd.fillRect(78, 170, 122, 26, TFT_WHITE);
++                lcd.drawString(ip, 81, 174, font);
++                lcd.drawFastHLine(81, 191, lcd.textWidth(ip, font), TFT_BLACK);
+                 lcd.waitDisplay();
++            }
+             break;
+ 
+             case E_AP_SETTING_STATE_DONE:
+@@ -993,7 +987,7 @@ void wifiAPSTASetup() {
+         statusView.updateNetworkStatus("WIFI", "......");
+     }
+ 
+-    WiFi.begin(db.wifi.ssid.c_str(), db.wifi.password.c_str());
++    // EspHub joins its saved networks (eh_manage_wifi() runs before setup()).
+ 
+     log_i("Waiting for WiFi");
+ 
+@@ -1044,6 +1038,7 @@ void onWiFiGotIP(WiFiEvent_t event, WiFiEventInfo_t info) {
+     log_i("WiFi connected");
+     log_i("IP address: %s", IPAddress(info.got_ip.ip_info.ip.addr).toString().c_str());
+ 
++    db.wifi.ssid = WiFi.SSID();  // the network EspHub joined
+     db.pskStatus = true;
+     db.factoryState = false;
+     db.saveToFile();
+@@ -1248,10 +1243,12 @@ time_t bm8563ToTime(I2C_BM8563 &bm8563) {
+ }
+ 
+ 
++bool airqPowerSave();  // main.cpp: off by default, so the AirQ stays online for EspHub
++
+ void countdownServiceTask() {
+     static uint32_t cur = esp_timer_get_time() / 1000;
+ 
+-    if (runMode == E_RUN_MODE_MAIN) {
++    if (runMode == E_RUN_MODE_MAIN && airqPowerSave()) {
+         if (esp_timer_get_time() / 1000 - cur > AIRQ_SHUTDOWN_TIMEOUT * 1000) {
+             shutdown();
+         }
+diff --git a/AppWeb.cpp b/AppWeb.cpp
+index cd798c5..0c5b0c4 100644
+--- a/AppWeb.cpp
++++ b/AppWeb.cpp
+@@ -98,7 +98,7 @@ static void postWiFiConnect() {
+             flag = true;
+         }
+         cJSON *pskObject = cJSON_GetObjectItem(wifiObject, "password");
+-        if (ssidObject != NULL) {
++        if (pskObject != NULL) {
+             db.wifi.password = pskObject->valuestring;
+             flag = true;
+         }
+@@ -117,6 +117,7 @@ static void postWiFiConnect() {
+ 
+     server.send(200, "application/json", content);
+     log_d("POST /api/v1/wifi_connect response: '%s'", content.c_str());
++    cJSON_Delete(reqObject);
+     return;
+ }
+ 
+@@ -266,7 +267,9 @@ static void getStatus() {
+     uint16_t co2;
+     float humidity;
+     float temperature;
+-    getSCD40MeasurementResult(scd4x, co2, humidity, temperature);
++    co2 = 0;
++    humidity = temperature = 0.0f;
++    getSCD40MeasurementResult(scd4x, co2, temperature, humidity);
+     cJSON_AddItemToObject(rspObject, "scd40", scd40Object);
+     cJSON_AddNumberToObject(scd40Object, "co2", co2);
+     cJSON_AddNumberToObject(scd40Object, "humidity", humidity);

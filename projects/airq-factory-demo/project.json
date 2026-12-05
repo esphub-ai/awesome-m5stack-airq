@@ -1,0 +1,11 @@
+{
+  "name": "AirQ Factory Demo",
+  "description": "TBD",
+  "boards": [
+    "m5stack/airq"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "author_id": "m5stack"
+}
