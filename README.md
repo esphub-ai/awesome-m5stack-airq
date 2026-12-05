@@ -4,12 +4,17 @@ EspHub firmware projects for the [M5Stack Air Quality](https://shop.m5stack.com/
 
 Every project links `eh_agent` via CMake `FetchContent` at the tag pinned in `sdk.version` and publishes OTA-ready `app.bin` releases to [EspHub](https://esphub.ai) through the `/v1/projects` API.
 
-## Projects (0)
+## Projects (1)
 
-No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
+Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps.
 
 | Project | Description | EspHub Project ID |
 |---|---|---|
+| [AirQ LED Web](projects/airq-led-web) | RGB LED effects from buttons A/B, a web page (LAN or `esphub.sh`) and EspHub; the e-ink screen shows the settings and the web address | `a2cdc936-f2df-4cbc-aeaf-aeb730d4a851` |
+
+### Official examples not carried
+
+M5Stack's factory firmware [m5stack/AirQUserDemo](https://github.com/m5stack/AirQUserDemo) (MIT, commit `a76f76a72fa107519c81606b77048754a91b7ce6`) is a PlatformIO/Arduino project (SEN55 and SCD40 readings on the e-ink screen, EzData upload, SoftAP setup page, RTC sleep). There is no native ESP-IDF version, so it is not ported here.
 
 ## Layout
 
