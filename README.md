@@ -4,6 +4,15 @@ EspHub firmware projects for the [M5Stack Air Quality](https://shop.m5stack.com/
 
 Every project links `eh_agent` via CMake `FetchContent` at the tag pinned in `sdk.version` and publishes OTA-ready `app.bin` releases to [EspHub](https://esphub.ai) through the `/v1/projects` API.
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [M5Stack Air Quality](https://esphub.ai/boards/m5stack/airq)
+- **Project pages:** [AirQ Factory Demo](https://esphub.ai/projects/airq-factory-demo) · [AirQ LED Web](https://esphub.ai/projects/airq-led-web)
+- **Compare:** [ESP32-S3 boards with display](https://esphub.ai/boards/best/esp32-s3-display) · [ESP32 e-paper boards](https://esphub.ai/boards/best/esp32-epaper) · [Battery-powered ESP32 boards](https://esphub.ai/boards/best/esp32-battery)
+- **Browse:** [All M5Stack boards](https://esphub.ai/boards/m5stack) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Projects (2)
 
 Projects here are native ESP-IDF apps. The one exception is M5Stack's factory demo, an Arduino
