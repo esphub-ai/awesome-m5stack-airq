@@ -1,0 +1,30 @@
+{
+  "id": "b6069794-6af1-4325-a98a-2bc38a189dfe",
+  "name": "AirQ Factory Demo",
+  "description": "EspHub port of m5stack/AirQUserDemo (commit a76f76a7) for M5Stack Air Quality. M5Stack's factory demo built on ESP-IDF with a small Arduino compatibility layer: the 1.54\" e-ink screen shows the time, the SCD40 (CO2, temperature, humidity) and SEN55 (PM1.0/2.5/4.0/10, temperature, humidity, VOC, NOx) readings, battery voltage, the device nickname and EzData upload status. Button A opens the EzData monitor QR code; button B opens the settings page (hold A for 5 s to toggle the buzzer, hold B for 5 s to factory-reset), and B again shows the setup page's address and QR code. The upstream setup web page (Wi-Fi, nickname, refresh interval, time zone, NTP, EzData token) is served on the LAN at http://<device-ip>/ and from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel; there is no SoftAP, and Wi-Fi networks are saved in EspHub. Readings upload to M5Stack EzData (needs an EzData account for the dashboard). Unlike the factory firmware, the AirQ stays powered and online, refreshing the screen and uploading every interval; the EspHub console command \"airq sleep on\" restores the original power-off with RTC wake-up (EspHub can't reach the device while it sleeps). The app formats the data partition as LittleFS if it holds another file system.",
+  "boards": [
+    "m5stack/airq"
+  ],
+  "upstream": "https://github.com/m5stack/AirQUserDemo/tree/a76f76a72fa107519c81606b77048754a91b7ce6",
+  "tags": [
+    "factory",
+    "sensor",
+    "display"
+  ],
+  "author_id": "m5stack",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/settings.png"
+    },
+    {
+      "file": "images/setup.png"
+    },
+    {
+      "file": "images/ezdata.png"
+    }
+  ]
+}
