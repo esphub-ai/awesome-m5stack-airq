@@ -1,0 +1,28 @@
+{
+  "id": "a2cdc936-f2df-4cbc-aeaf-aeb730d4a851",
+  "name": "AirQ LED Web",
+  "description": "Control the RGB LED of an M5Stack Air Quality (the WS2812 on its Stamp-S3A) from the two top buttons, a web page or EspHub. Click button A for the next effect (Rainbow, Breathe, Solid, Blink, Candle, Off), hold it for the next color, and click button B for the next brightness step. The 1.54\" e-ink screen shows the effect, color, brightness, EspHub status and the web address with a QR code, refreshing a few seconds after the last change. The web page sets the effect, color and brightness on the LAN at http://<device-ip>/ or from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel, signed in with the EspHub account that owns the device. EspHub messages (devices_send) and the led console command do the same. Settings survive a restart. Wi-Fi uses the networks saved in EspHub. The SEN55 and SCD40 sensors are not used.",
+  "boards": [
+    "m5stack/airq"
+  ],
+  "tags": [
+    "display",
+    "interactive"
+  ],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/web.png"
+    },
+    {
+      "file": "images/candle.png"
+    },
+    {
+      "file": "images/connecting.png"
+    }
+  ]
+}
