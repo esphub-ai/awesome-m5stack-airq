@@ -4,17 +4,15 @@ EspHub firmware projects for the [M5Stack Air Quality](https://shop.m5stack.com/
 
 Every project links `eh_agent` via CMake `FetchContent` at the tag pinned in `sdk.version` and publishes OTA-ready `app.bin` releases to [EspHub](https://esphub.ai) through the `/v1/projects` API.
 
-## Projects (1)
+## Projects (2)
 
-Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps.
+Projects here are native ESP-IDF apps. The one exception is M5Stack's factory demo, an Arduino
+sketch built on ESP-IDF over a small Arduino compatibility layer (approved as a one-off port).
 
 | Project | Description | EspHub Project ID |
 |---|---|---|
+| [AirQ Factory Demo](projects/airq-factory-demo) | Port of M5Stack's factory demo [m5stack/AirQUserDemo](https://github.com/m5stack/AirQUserDemo) (`a76f76a7`): SCD40 and SEN55 readings on the e-ink screen, EzData upload, setup web page on the LAN or `esphub.sh`; stays online unless `airq sleep on` | `b6069794-6af1-4325-a98a-2bc38a189dfe` |
 | [AirQ LED Web](projects/airq-led-web) | RGB LED effects from buttons A/B, a web page (LAN or `esphub.sh`) and EspHub; the e-ink screen shows the settings and the web address | `a2cdc936-f2df-4cbc-aeaf-aeb730d4a851` |
-
-### Official examples not carried
-
-M5Stack's factory firmware [m5stack/AirQUserDemo](https://github.com/m5stack/AirQUserDemo) (MIT, commit `a76f76a72fa107519c81606b77048754a91b7ce6`) is a PlatformIO/Arduino project (SEN55 and SCD40 readings on the e-ink screen, EzData upload, SoftAP setup page, RTC sleep). There is no native ESP-IDF version, so it is not ported here.
 
 ## Layout
 

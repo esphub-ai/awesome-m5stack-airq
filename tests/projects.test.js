@@ -51,7 +51,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   // Native ESP-IDF projects only; Arduino ports are intentionally not carried.
-  const expectedSlugs = ["airq-led-web"];
+  const expectedSlugs = ["airq-factory-demo", "airq-led-web"];
   assert.deepEqual(
     projects.map((p) => p.slug),
     expectedSlugs,

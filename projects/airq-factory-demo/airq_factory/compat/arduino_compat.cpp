@@ -748,8 +748,11 @@ esp_err_t WebServer::dispatch(httpd_req_t *req)
 {
     WebServer *self = (WebServer *)req->user_ctx;
     const Route *route = nullptr;
+    size_t path_length = strcspn(req->uri, "?");  // req->uri carries the query string
     for (size_t i = 0; i < self->_route_count && !route; ++i) {
-        if (self->_routes[i].method == (HTTPMethod)req->method && strcmp(self->_routes[i].uri, req->uri) == 0) {
+        const char *uri = self->_routes[i].uri;
+        if (self->_routes[i].method == (HTTPMethod)req->method && strlen(uri) == path_length &&
+            strncmp(uri, req->uri, path_length) == 0) {
             route = &self->_routes[i];
         }
     }

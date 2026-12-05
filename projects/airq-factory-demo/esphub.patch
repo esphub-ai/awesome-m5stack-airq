@@ -1,5 +1,5 @@
 diff --git a/AirQUserDemo.ino b/AirQUserDemo.ino
-index afc29d7..5c9d0c1 100644
+index afc29d7..2650ab6 100644
 --- a/AirQUserDemo.ino
 +++ b/AirQUserDemo.ino
 @@ -321,7 +321,7 @@ void setup() {
@@ -11,7 +11,15 @@ index afc29d7..5c9d0c1 100644
          }
      } while (!isDataReady);
  
-@@ -663,11 +663,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -567,6 +567,7 @@ void ezdataApp(ButtonEvent_t *buttonEvent) {
+         lcd.qrcode(url, 35, 35, 130);
+         lcd.waitDisplay();
+         refresh = false;
++        devToken = db.ezdata2.devToken;
+     }
+ }
+ 
+@@ -663,11 +664,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
          ) {
              WiFi.softAPdisconnect();
              // appWebServerClose();
@@ -23,7 +31,7 @@ index afc29d7..5c9d0c1 100644
          }
          runMode = E_RUN_MODE_MAIN;
          settingState = E_AP_SETTING_STATE_INIT;
-@@ -677,7 +672,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -677,7 +673,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
  
      switch (settingState) {
          case E_AP_SETTING_STATE_INIT:
@@ -32,7 +40,7 @@ index afc29d7..5c9d0c1 100644
                  // appWebServer();
                  settingState = E_AP_SETTING_STATE_AP;
                  db.isConfigState = false;
-@@ -685,7 +680,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -685,7 +681,7 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
          break;
  
          case E_AP_SETTING_STATE_AP: {
@@ -41,7 +49,7 @@ index afc29d7..5c9d0c1 100644
                  settingState = E_AP_SETTING_STATE_WEB;
                  refresh = true;
              }
-@@ -693,11 +688,11 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -693,11 +689,11 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
          break;
  
          case E_AP_SETTING_STATE_WEB: {
@@ -55,7 +63,7 @@ index afc29d7..5c9d0c1 100644
                  settingState = E_AP_SETTING_STATE_DONE;
                  lastMillisecond = esp_timer_get_time() / 1000;
                  refresh = true;
-@@ -740,7 +735,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -740,7 +736,6 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
                  settingState = E_AP_SETTING_STATE_INIT;
                  refresh = true;
                  WiFi.softAPdisconnect();
@@ -63,7 +71,7 @@ index afc29d7..5c9d0c1 100644
                  // appWebServerClose();
                  db.isConfigState = false;
                  return ;
-@@ -759,27 +753,27 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
+@@ -759,27 +754,27 @@ void apSettingApp(ButtonEvent_t *buttonEvent) {
              break;
  
              case E_AP_SETTING_STATE_AP:
@@ -105,7 +113,7 @@ index afc29d7..5c9d0c1 100644
              break;
  
              case E_AP_SETTING_STATE_DONE:
-@@ -993,7 +987,7 @@ void wifiAPSTASetup() {
+@@ -993,7 +988,7 @@ void wifiAPSTASetup() {
          statusView.updateNetworkStatus("WIFI", "......");
      }
  
@@ -114,7 +122,7 @@ index afc29d7..5c9d0c1 100644
  
      log_i("Waiting for WiFi");
  
-@@ -1044,6 +1038,7 @@ void onWiFiGotIP(WiFiEvent_t event, WiFiEventInfo_t info) {
+@@ -1044,6 +1039,7 @@ void onWiFiGotIP(WiFiEvent_t event, WiFiEventInfo_t info) {
      log_i("WiFi connected");
      log_i("IP address: %s", IPAddress(info.got_ip.ip_info.ip.addr).toString().c_str());
  
@@ -122,7 +130,7 @@ index afc29d7..5c9d0c1 100644
      db.pskStatus = true;
      db.factoryState = false;
      db.saveToFile();
-@@ -1248,10 +1243,12 @@ time_t bm8563ToTime(I2C_BM8563 &bm8563) {
+@@ -1248,10 +1244,12 @@ time_t bm8563ToTime(I2C_BM8563 &bm8563) {
  }
  
  
